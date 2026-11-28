@@ -1,27 +1,63 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
+
+interface GalleryItem {
+  type: 'image' | 'video';
+  /** File name (or path) relative to the public folder */
+  src: string;
+  alt: string;
+  /** Shown in the text box beneath the media in the lightbox */
+  description: string;
+}
 
 interface BeyondCodeEntry {
   number: string;
   title: string;
   meta: string;
   body: string;
+  gallery: GalleryItem[];
 }
 
 const BEYOND_CODE: BeyondCodeEntry[] = [
   {
     number: '01',
     title: 'Speedcubing',
-    meta: 'Puzzle / Sub-10',
+    meta: 'Sub-10',
     body:
       "I've been speedcubing since I was a child, and currently average sub-10. I did it casually, up until the last year of high school, when I decided that I seriously wanted to improve. That pushed me to finally memorize full OLL and PLL, which I had been putting off until then. I also worked on my look-ahead, allowing me to achieve more fluid transitions between my F2L pairs. Now, I'm working on my execution and fingertricks to achieve higher TPS.",
+    gallery: [
+      {
+        type: 'video',
+        src: 'Sub 10 With Keyhole.mp4',
+        alt: 'Sub-10 second Rubik\u2019s Cube solve using the keyhole method',
+        description:
+          'I taught myself keyhole, a technique where you rotate the bottom layer during the F2L (First 2 Layers) stage of the solve, which is an efficiency way to avoid rotations. It also looks very flashy, which is another reason why I like using it so much.',
+      },
+    ],
   },
   {
     number: '02',
     title: 'Video Gaming',
-    meta: 'Fighting / Master',
+    meta: 'Master ranked Ken main',
     body:
-      "I have been gaming for as long as I can remember. A couple of my favourite games and series include MarioKart Wii, Need for Speed, Assassin's Creed, Sonic the Hedgehog, Batman Arkham, and Dying Light. After finishing IB exams in high school, I also picked up fighting games. I played my father's copy of Street Fighter 4 and 5, and later began playing Street Fighter 6, where I am a master ranked Ken main. I have mained Ken in every Street Fighter game that I play, because I like the flaming visual effects and aggressive playstyle. In Street Fighter 3: Third Strike, I also dabble with Ryu and Akuma as my off-mains.",
+      "I have been gaming for as long as I can remember. A couple of my favourite games and series include MarioKart Wii, Need for Speed, Assassin's Creed, Sonic the Hedgehog, Batman Arkham, and Dying Light. After finishing IB exams in high school, I also picked up fighting games. I played my father's copy of Street Fighter 4 and 5, and later began playing Street Fighter 6, where I am a master ranked Ken main (1400 to 1500 MR, top 10% of the ranked playerbase). I have mained Ken in every Street Fighter game that I play, because I like the flaming visual effects and aggressive playstyle. In Street Fighter 3: Third Strike, I also dabble with Ryu and Akuma as my off-mains.",
+    gallery: [
+      {
+        type: 'video',
+        src: 'Ken vs Zangief - Double Perfect KO.mp4',
+        alt: 'Ken versus Zangief double perfect KO in Street Fighter 6',
+        description:
+          'A perfect KO against a Zangief player.',
+      },
+      {
+        type: 'video',
+        src: 'Ken vs Akuma Comeback.mp4',
+        alt: 'Ken versus Akuma comeback in Street Fighter 6',
+        description:
+          'A comeback against an Akuma player. On top of having solid fundamentals, confidence and the ability to hanlde your nerves are both incredibly important',
+      },
+    ],
   },
   {
     number: '03',
@@ -29,21 +65,266 @@ const BEYOND_CODE: BeyondCodeEntry[] = [
     meta: '5K / 19:15',
     body:
       "I began running solely for the exercise, but I fell in love with it because I liked the idea of pushing myself to become as fast as possible. Just like speedcubing, and in some of the games I play, I like the thrill of pushing myself to achieve high speeds, whether it's turning a cube faster than the eye can process, or completing a Sonic level in the shortest time possible. Naturally, running followed. I was a co-captain for the cross country team in high school, and I still run for the love of it. Current 5k time is just under 20 minutes, record is 19:15.",
+    gallery: [
+      {
+        type: 'image',
+        src: 'Sunset.jpg',
+        alt: 'Sunset on one of my running routes',
+        description:
+          'A picture of the sunset while running along the Coquitlam river',
+      },
+    ],
   },
   {
     number: '04',
     title: 'Cars',
-    meta: 'RX7 / FD3S',
+    meta: 'Click here and scroll right to hear the exhaust!',
     body:
       "I'm a huge car enthusiast, and my favourite car of all time is the Mazda RX7 FD3S. My first exposure to cars was the Cars movie, then playing Need for Speed, and later the Fast and Furious franchise. That's the RX7 up there! It was captured in photo mode from a drifting game called FR Legends, where I built my dream car in game, an RX7 with an RE Amemiya body kit. I included aspects of my father's 2001 Honda Prelude in real life, namely the white exterior, gold painted rims, and carbon fiber hood.",
+    gallery: [
+      {
+        type: 'image',
+        src: 'Prelude.jpg',
+        alt: 'White Honda Prelude with gold rims and a carbon fiber hood',
+        description:
+          "My father's 2001 Honda Prelude. White exterior, gold painted rims, carbon fiber hood. The real-life details I carried over into my in-game RX-7 build.",
+      },
+      {
+        type: 'video',
+        src: 'Revving.mp4',
+        alt: 'Revving the engine of a Honda Prelude',
+        description:
+          "Revving my father's Prelude.",
+      },
+    ],
   },
 ];
+
+function GalleryMedia({ item, onOpen }: { item: GalleryItem; onOpen: () => void }) {
+  const src = `${import.meta.env.BASE_URL}${encodeURI(item.src)}`;
+
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-haspopup="dialog"
+      aria-label={`Open media: ${item.alt}`}
+      className="group relative block aspect-video w-full cursor-pointer overflow-hidden border border-[#27272A] bg-[#0B0B0B] text-left transition-colors hover:border-neutral-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2A9D8F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080808]"
+    >
+      {item.type === 'video' ? (
+        <video
+          className="h-full w-full object-cover"
+          src={src}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+          tabIndex={-1}
+        />
+      ) : (
+        <img
+          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+          src={src}
+          alt={item.alt}
+          loading="lazy"
+        />
+      )}
+      <span className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+        <span className="flex items-center gap-2 border border-neutral-500 bg-black/70 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.25em] text-neutral-100">
+          <Maximize2 className="h-3 w-3" />
+          View
+        </span>
+      </span>
+    </button>
+  );
+}
+
+interface MediaLightboxProps {
+  entryNumber: string;
+  entryTitle: string;
+  items: GalleryItem[];
+  initialIndex: number;
+  onClose: () => void;
+}
+
+function MediaLightbox({
+  entryNumber,
+  entryTitle,
+  items,
+  initialIndex,
+  onClose,
+}: MediaLightboxProps) {
+  const [index, setIndex] = React.useState(initialIndex);
+  const item = items[Math.min(index, items.length - 1)];
+  const src = `${import.meta.env.BASE_URL}${encodeURI(item.src)}`;
+  const hasMultiple = items.length > 1;
+
+  // Arrow keys cycle through the gallery
+  React.useEffect(() => {
+    if (!hasMultiple) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowRight') setIndex((prev) => (prev + 1) % items.length);
+      if (e.key === 'ArrowLeft') setIndex((prev) => (prev - 1 + items.length) % items.length);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [hasMultiple, items.length]);
+
+  const goTo = (direction: number) =>
+    setIndex((prev) => (prev + direction + items.length) % items.length);
+
+  // Start with sound on; only fall back to muted autoplay if the browser blocks it
+  const videoRef = React.useRef<HTMLVideoElement>(null);
+  React.useEffect(() => {
+    if (item.type !== 'video') return;
+    const video = videoRef.current;
+    if (!video) return;
+
+    video.volume = 1;
+    video.muted = false;
+    video.play().catch(() => {
+      video.muted = true;
+      video.play().catch(() => {});
+    });
+  }, [item.type, src]);
+
+  return (
+    <motion.div
+      data-testid="gallery-lightbox-backdrop"
+      className="fixed inset-0 z-[80] flex items-center justify-center overflow-y-auto bg-black/80 p-4 backdrop-blur-md md:p-8"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.3 }}
+      onClick={onClose}
+    >
+      <motion.div
+        data-testid="gallery-lightbox"
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${entryTitle} media`}
+        className="relative my-auto w-full max-w-[960px]"
+        initial={{ opacity: 0, y: 32, scale: 0.95 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 16, scale: 0.97 }}
+        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          type="button"
+          data-testid="gallery-lightbox-close"
+          onClick={onClose}
+          autoFocus
+          aria-label="Close"
+          className="absolute right-0 -top-2 z-10 flex -translate-y-full items-center gap-2 border border-neutral-700 bg-black/70 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.25em] text-neutral-200 transition-colors hover:bg-white hover:text-black md:-top-3"
+        >
+          <X className="h-3.5 w-3.5" />
+          Close
+        </button>
+
+        <div className="relative border border-[#27272A] bg-black">
+          {item.type === 'video' ? (
+            <video
+              key={src}
+              ref={videoRef}
+              className="max-h-[65vh] w-full bg-black object-contain"
+              src={src}
+              autoPlay
+              loop
+              controls
+              playsInline
+              aria-label={item.alt}
+            />
+          ) : (
+            <img
+              className="max-h-[65vh] w-full bg-black object-contain"
+              src={src}
+              alt={item.alt}
+            />
+          )}
+
+          {hasMultiple && (
+            <>
+              <button
+                type="button"
+                data-testid="gallery-lightbox-prev"
+                onClick={() => goTo(-1)}
+                aria-label="Previous media"
+                className="absolute left-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center border border-neutral-600 bg-black/70 text-neutral-200 backdrop-blur transition-colors hover:bg-white hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2A9D8F] md:left-3 md:h-10 md:w-10"
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+              <button
+                type="button"
+                data-testid="gallery-lightbox-next"
+                onClick={() => goTo(1)}
+                aria-label="Next media"
+                className="absolute right-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center border border-neutral-600 bg-black/70 text-neutral-200 backdrop-blur transition-colors hover:bg-white hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2A9D8F] md:right-3 md:h-10 md:w-10"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button>
+            </>
+          )}
+        </div>
+
+        {/* Description box — edit the `description` field in BEYOND_CODE above */}
+        <div className="mt-3 border border-[#27272A] bg-[#121212] px-5 py-4 md:px-6 md:py-5">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-neutral-500">
+              /{entryNumber} — {entryTitle}
+            </span>
+            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-600">
+              {hasMultiple
+                ? `${String(Math.min(index, items.length - 1) + 1).padStart(2, '0')} / ${String(
+                    items.length,
+                  ).padStart(2, '0')}`
+                : item.type}
+            </span>
+          </div>
+          <p className="mt-3 max-w-[75ch] text-sm leading-relaxed text-neutral-300">
+            {item.description}
+          </p>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}
 
 interface AboutSectionProps {
   onClose?: () => void;
 }
 
 export default function AboutSection({ onClose }: AboutSectionProps) {
+  const [activeMedia, setActiveMedia] = React.useState<{
+    items: GalleryItem[];
+    index: number;
+    number: string;
+    title: string;
+  } | null>(null);
+
+  // Lock the About overlay's scroll while the lightbox is open and close on Escape
+  React.useEffect(() => {
+    if (!activeMedia) return;
+
+    const container = document.getElementById('about-section-full');
+    const previousOverflow = container?.style.overflow ?? '';
+    if (container) container.style.overflow = 'hidden';
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveMedia(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      if (container) container.style.overflow = previousOverflow;
+    };
+  }, [activeMedia]);
+
   return (
     <motion.section
       id="about-section-full"
@@ -283,7 +564,7 @@ export default function AboutSection({ onClose }: AboutSectionProps) {
               <motion.article
                 key={entry.number}
                 data-testid={`beyond-code-${entry.number}`}
-                className="grid gap-4 border-t border-[#27272A] py-8 last:border-b md:grid-cols-[auto_1fr_auto] md:gap-10 md:px-4"
+                className="grid gap-4 border-t border-[#27272A] py-8 last:border-b md:grid-cols-[auto_minmax(0,1fr)_260px] md:items-start md:gap-10 md:px-4"
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
@@ -298,9 +579,22 @@ export default function AboutSection({ onClose }: AboutSectionProps) {
                     {entry.body}
                   </p>
                 </div>
-                <span className="hidden font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-500 md:block">
-                  {entry.meta}
-                </span>
+                <div className="flex flex-col gap-3">
+                  <GalleryMedia
+                    item={entry.gallery[0]}
+                    onOpen={() =>
+                      setActiveMedia({
+                        items: entry.gallery,
+                        index: 0,
+                        number: entry.number,
+                        title: entry.title,
+                      })
+                    }
+                  />
+                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-500">
+                    {entry.meta}
+                  </span>
+                </div>
               </motion.article>
             ))}
           </div>
@@ -323,6 +617,19 @@ export default function AboutSection({ onClose }: AboutSectionProps) {
           </div>
         </div>
       </div>
+
+      {/* ---------- Gallery lightbox ---------- */}
+      <AnimatePresence>
+        {activeMedia && (
+          <MediaLightbox
+            entryNumber={activeMedia.number}
+            entryTitle={activeMedia.title}
+            items={activeMedia.items}
+            initialIndex={activeMedia.index}
+            onClose={() => setActiveMedia(null)}
+          />
+        )}
+      </AnimatePresence>
     </motion.section>
   );
 }
