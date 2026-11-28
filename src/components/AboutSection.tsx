@@ -1,6 +1,7 @@
 import React from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
+import Rx7LineArt from './Rx7LineArt';
 
 interface GalleryItem {
   type: 'image' | 'video';
@@ -341,24 +342,10 @@ export default function AboutSection({ onClose }: AboutSectionProps) {
       {/* ---------- About Me hero ---------- */}
       <div className="relative flex h-screen min-h-[640px] w-full items-center justify-center overflow-hidden">
 
-      {/* RX7 Image - circular cutout, centered, behind the wordmark */}
-      <motion.div
-        className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center"
-        initial={{ scale: 0.8, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 1, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-      >
-        <div className="relative h-[52vmin] w-[52vmin] overflow-hidden rounded-full border border-neutral-700/70 bg-[#0B0B0B] drop-shadow-[0_0_70px_rgba(42,157,143,0.25)]">
-          <img
-            src={`${import.meta.env.BASE_URL}RX7.png`}
-            alt="Mazda RX-7"
-            width={1024}
-            height={977}
-            className="h-full w-full object-cover"
-            onError={() => console.error(`Failed to load: ${import.meta.env.BASE_URL}RX7.png`)}
-          />
-        </div>
-      </motion.div>
+      {/* Traced RX-7 line art - animated white-line hero visual */}
+      <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
+        <Rx7LineArt className="h-auto w-[min(112vw,118vh)] max-h-full [mask-image:radial-gradient(closest-side,#000_58%,rgba(0,0,0,0.55)_78%,transparent_100%)] [-webkit-mask-image:radial-gradient(closest-side,#000_58%,rgba(0,0,0,0.55)_78%,transparent_100%)]" />
+      </div>
 
       <div className="pointer-events-none absolute inset-0 z-30 select-none">
         {/* "About Me" wordmark - similar to Hero's name layout */}

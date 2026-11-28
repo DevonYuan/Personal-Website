@@ -8,8 +8,10 @@ Port it into my existing site, then improve the line art.
 - tpl.html : the page template (CSS/JS, with %%PATHS%% and %%IMG%% placeholders)
 - trace.py : aligns RX7_Black_Seats.png onto More_RX7.jpg (SIFT + affine) and runs Canny to make edges.png
 - build.py : turns edges.png into SVG paths and bakes them into tpl.html -> about-me.html
+- export_paths.py : pulls the baked paths out of about-me.html into src/data/rx7LineArt.json,
+  which src/components/Rx7LineArt.tsx renders as the animated background of the site's About hero
 - More_RX7.jpg (aurora, colour circle) and RX7_Black_Seats.png (clean sky, used for edges)
-Run: pip install opencv-python numpy ; python trace.py ; python build.py
+Run: pip install opencv-python numpy ; python trace.py ; python build.py ; python export_paths.py
 
 ## How it works
 White line-art car is drawn with stroke-dashoffset, then the aurora circle expands over the car.

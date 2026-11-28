@@ -102,6 +102,43 @@
   animation: blink-dot 2.2s ease-in-out infinite;
 }
 
+/* RX-7 line art - paths draw in, hold, then retract on a loop.
+   The @keyframes are generated in Rx7LineArt.tsx so the timings always match
+   the current path count; the duration comes in through --rx7-cycle. */
+.rx7-line-path {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: rx7-line-cycle var(--rx7-cycle, 8s) cubic-bezier(0.6, 0, 0.2, 1)
+    infinite;
+}
+
+.rx7-lines-base {
+  color: rgba(245, 245, 247, 0.45);
+  stroke-width: 1.4;
+}
+
+/* Original photo shown as a soft backdrop behind the white lines */
+.rx7-lines-color {
+  opacity: 0.8;
+  filter: saturate(1.08) brightness(0.92);
+}
+
+.rx7-lines-spotlight {
+  color: #ffffff;
+  stroke-width: 2.2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rx7-line-path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
 @layer utilities {
   .scrollbar-hide {
     -ms-overflow-style: none;
