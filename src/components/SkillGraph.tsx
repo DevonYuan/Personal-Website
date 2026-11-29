@@ -272,11 +272,11 @@ export function SkillGraph({
         }
       });
 
-      // Update positions
+      // Update positions (clamped so the simulation can never diverge)
       nodes.forEach(node => {
         if (node.type !== 'core') {
-          node.vx *= damping;
-          node.vy *= damping;
+          node.vx = Math.max(-25, Math.min(25, node.vx * damping));
+          node.vy = Math.max(-25, Math.min(25, node.vy * damping));
           node.x += node.vx;
           node.y += node.vy;
         }
@@ -314,6 +314,11 @@ export function SkillGraph({
 
       // Draw nodes
       simNodesRef.current.forEach(node => {
+        // Guard against a diverged simulation producing non-finite values
+        if (!Number.isFinite(node.x) || !Number.isFinite(node.y) || !Number.isFinite(node.radius)) {
+          return;
+        }
+
         const isHovered = hoveredNode === node.id;
         const pulse = isHovered ? 1 + Math.sin(Date.now() * 0.005) * 0.1 : 1;
         const r = node.radius * pulse;

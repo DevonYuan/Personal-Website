@@ -78,7 +78,8 @@ export default function Experience() {
         {active && (
           <motion.div
             data-testid="experience-modal-backdrop"
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-black/70 p-6 backdrop-blur-sm"
+            data-lenis-prevent=""
+            className="fixed inset-0 z-[80] flex items-center justify-center overflow-y-auto bg-black/70 p-6 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -87,7 +88,7 @@ export default function Experience() {
           >
             <motion.div
               data-testid="experience-modal"
-              className="w-full max-w-2xl border border-[#27272A] bg-[#121212]"
+              className="my-auto w-full max-w-2xl border border-[#27272A] bg-[#121212]"
               initial={{ opacity: 0, y: 40, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}

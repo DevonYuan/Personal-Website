@@ -214,7 +214,7 @@ export default function Hero() {
       </div>
       
       <div data-testid="hero-wordmark" className="pointer-events-none absolute inset-0 z-10 select-none">
-        <div className="absolute left-6 top-[15%] md:left-14 md:top-[17%]">
+        <div className="absolute left-6 top-[21%] md:left-14 md:top-[17%]">
           <div className="relative">
             {/* Echo layers - multiple strokes with increasing offset */}
             <span aria-hidden="true" className="text-stroke absolute left-10 top-10 font-display text-[17vw] font-bold uppercase leading-[0.85] tracking-[0.08em] md:text-[11vw]" style={{ opacity: 0.15 }}>
@@ -259,19 +259,19 @@ export default function Hero() {
         </div>
       </div>
       {/* Live micro-data in margins */}
-      <Annot testid="hero-annot-clock" className="left-6 top-10 md:left-10 md:top-12" delay={0.8}>
+      <Annot testid="hero-annot-clock" className="left-6 top-10 hidden lg:block md:left-10 md:top-12" delay={0.8}>
         <LiveClock />
       </Annot>
       <Annot testid="hero-annot-year" className="left-6 top-24 md:left-10 md:top-28" delay={0.9}>
         Portfolio / V.{new Date().getFullYear()}
       </Annot>
-      <Annot testid="hero-annot-coords" className="right-6 top-24 text-right md:right-10 md:top-28" delay={1}>
+      <Annot testid="hero-annot-coords" className="right-6 top-24 hidden text-right sm:block md:right-10 md:top-28" delay={1}>
         49.2748°N — 122.7987°W
       </Annot>
-      <Annot testid="hero-annot-system" className="right-6 top-10 md:right-10 md:top-12 text-right" delay={0.85}>
+      <Annot testid="hero-annot-system" className="right-6 top-10 hidden text-right sm:block md:right-10 md:top-12" delay={0.85}>
         <SystemStatus />
       </Annot>
-      <Annot testid="hero-annot-scrollpos" className="left-6 bottom-20 md:left-10 md:bottom-24" delay={1.6}>
+      <Annot testid="hero-annot-scrollpos" className="left-6 bottom-16 md:left-10 md:bottom-24" delay={1.6}>
         <ScrollPosition />
       </Annot>
       <Annot testid="hero-annot-cross-left" className="left-6 top-1/2 md:left-10" delay={1.1}>
@@ -290,7 +290,7 @@ export default function Hero() {
         <span className="animate-blink inline-block h-1.5 w-1.5 rounded-full bg-[#2A9D8F]" />
         Available for projects
       </Annot>
-      <Annot testid="hero-annot-scroll" className="bottom-8 right-6 md:right-10" delay={1.5}>
+      <Annot testid="hero-annot-scroll" className="bottom-8 right-6 hidden min-[480px]:block md:right-10" delay={1.5}>
         Scroll to explore ↓
       </Annot>
       <motion.div

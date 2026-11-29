@@ -35,7 +35,10 @@ const SKILL_CATEGORIES: SkillCategory[] = [
 ];
 
 export default function About() {
-  const [viewMode, setViewMode] = useState<'graph' | 'table'>('graph');
+  // The force graph gets illegible on narrow screens, so phones start in table view.
+  const [viewMode, setViewMode] = useState<'graph' | 'table'>(() =>
+    typeof window !== 'undefined' && window.innerWidth < 768 ? 'table' : 'graph',
+  );
 
   const handleCategoryClick = (category: string) => {
     setViewMode('table');

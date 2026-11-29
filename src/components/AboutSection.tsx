@@ -349,7 +349,7 @@ export default function AboutSection({ onClose }: AboutSectionProps) {
 
       <div className="pointer-events-none absolute inset-0 z-30 select-none">
         {/* "About Me" wordmark - similar to Hero's name layout */}
-        <div className="absolute left-6 top-[15%] md:left-14 md:top-[17%]">
+        <div className="absolute left-6 top-[21%] md:left-14 md:top-[17%]">
           <div className="relative">
             {/* Echo layers - multiple strokes with increasing offset */}
             <span aria-hidden="true" className="text-stroke absolute left-10 top-10 font-display text-[17vw] font-bold uppercase leading-[0.85] tracking-[0.08em] md:text-[11vw]" style={{ opacity: 0.15 }}>
@@ -410,7 +410,7 @@ export default function AboutSection({ onClose }: AboutSectionProps) {
           Portfolio / V.{new Date().getFullYear()}
         </motion.span>
       </div>
-      <div className="absolute right-6 top-20 md:right-10 md:top-24 text-right z-20">
+      <div className="absolute right-6 top-20 hidden text-right sm:block md:right-10 md:top-24 z-20">
         <motion.span
           className="font-mono text-[10px] uppercase tracking-[0.25em] text-neutral-500"
           initial={{ opacity: 0 }}

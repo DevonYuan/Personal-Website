@@ -1,4 +1,6 @@
-import { useCallback } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Menu, X } from 'lucide-react';
 
 interface NavLink {
   label: string;
@@ -27,9 +29,16 @@ export const scrollToSection = (id: string) => {
 };
 
 export default function Navbar({ isAboutOpen, onToggleAbout }: NavbarProps) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   const handleScroll = useCallback((id: string) => {
     scrollToSection(id);
   }, []);
+
+  // Close the mobile menu whenever the view changes (e.g. desktop About toggle)
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [isAboutOpen]);
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-[#27272A]/60 bg-[#080808]/70 backdrop-blur-md">
@@ -41,7 +50,7 @@ export default function Navbar({ isAboutOpen, onToggleAbout }: NavbarProps) {
         >
           DY — DEVON7021
         </button>
-        <div className="flex items-center gap-6 md:gap-10">
+        <div className="hidden items-center gap-6 lg:flex lg:gap-10">
           {!isAboutOpen ? (
             <>
               {LINKS.map((link) => (
@@ -80,7 +89,87 @@ export default function Navbar({ isAboutOpen, onToggleAbout }: NavbarProps) {
             </button>
           )}
         </div>
+
+        {/* Mobile menu toggle */}
+        <button
+          data-testid="nav-mobile-toggle"
+          onClick={() => setMenuOpen((open) => !open)}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-nav"
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          className="flex h-9 w-9 items-center justify-center border border-neutral-700 text-neutral-200 transition-colors hover:bg-white hover:text-black lg:hidden"
+        >
+          {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+        </button>
       </nav>
+
+      {/* Mobile navigation panel */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            id="mobile-nav"
+            data-testid="nav-mobile-menu"
+            className="overflow-hidden border-t border-[#27272A]/60 bg-[#080808]/95 backdrop-blur-md lg:hidden"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <div className="flex flex-col px-6 py-2">
+              {!isAboutOpen &&
+                LINKS.map((link) => (
+                  <button
+                    key={link.id}
+                    data-testid={`${link.testid}-mobile`}
+                    onClick={() => {
+                      handleScroll(link.id);
+                      setMenuOpen(false);
+                    }}
+                    className="border-b border-[#27272A]/60 py-3 text-left font-mono text-[11px] uppercase tracking-[0.25em] text-neutral-300 transition-colors hover:text-white"
+                  >
+                    {link.label}
+                  </button>
+                ))}
+
+              {!isAboutOpen ? (
+                <>
+                  <button
+                    data-testid="nav-mobile-connect"
+                    onClick={() => {
+                      handleScroll('#footer');
+                      setMenuOpen(false);
+                    }}
+                    className="border-b border-[#27272A]/60 py-3 text-left font-mono text-[11px] uppercase tracking-[0.25em] text-neutral-300 transition-colors hover:text-white"
+                  >
+                    Connect
+                  </button>
+                  <button
+                    data-testid="nav-mobile-about"
+                    onClick={() => {
+                      setMenuOpen(false);
+                      onToggleAbout(true);
+                    }}
+                    className="py-3 text-left font-mono text-[11px] uppercase tracking-[0.25em] text-[#F5F5F7] transition-colors hover:text-white"
+                  >
+                    About
+                  </button>
+                </>
+              ) : (
+                <button
+                  data-testid="nav-mobile-return"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    onToggleAbout(false);
+                  }}
+                  className="py-3 text-left font-mono text-[11px] uppercase tracking-[0.25em] text-[#F5F5F7] transition-colors hover:text-white"
+                >
+                  Return to Home
+                </button>
+              )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

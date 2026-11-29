@@ -68,7 +68,7 @@ export default function Footer() {
           <button
             data-testid="footer-copy-email-btn"
             onClick={copyEmail}
-            className="flex items-center gap-3 border border-neutral-600 px-6 py-3 font-mono text-xs uppercase tracking-[0.25em] transition-colors hover:bg-white hover:text-black"
+            className="flex max-w-full items-center gap-2 border border-neutral-600 px-4 py-3 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors hover:bg-white hover:text-black sm:gap-3 sm:px-6 sm:text-xs sm:tracking-[0.25em]"
           >
             <Mail className="h-4 w-4" />
             {copied ? 'Copied!' : 'devon.yuan@outlook.com'}
