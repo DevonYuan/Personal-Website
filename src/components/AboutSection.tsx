@@ -513,6 +513,49 @@ export default function AboutSection({ onClose }: AboutSectionProps) {
             to create tools that are actually useful, for myself or for others. I&apos;m currently
             using a MacBook M5 Pro, which I bought after saving up from my summer job as a tutor!
           </motion.p>
+
+          {/* Profile photo */}
+          <motion.figure
+            className="mt-10 max-w-[68ch]"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.8, delay: 0.35 }}
+          >
+            <div className="flex items-start gap-8">
+              {/* Siblings photo - left column */}
+              <div className="flex-shrink-0 w-[180px] -ml-4" aria-hidden="true">
+                <img
+                  src={`${import.meta.env.BASE_URL}Me%20and%20Siblings.png`}
+                  alt="Me and my two younger sisters, Emma and Erin"
+                  className="w-full h-auto rounded-lg border border-[#27272A]"
+                />
+              </div>
+
+              {/* Right column: text box + Yunnan image stacked */}
+              <div className="flex-1 min-w-0 flex flex-col">
+                {/* Text box - aligns with paragraph above */}
+                <figcaption className="border-l border-[#27272A] pl-6 py-2 bg-[#121212]/50 rounded-r-lg">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-500 mb-1">
+                    Me & Siblings
+                  </p>
+                  <p className="text-sm leading-relaxed text-neutral-400">
+                    Me and my two younger sisters, Emma and Erin. We took this photo on our family trip to China.
+                  </p>
+                </figcaption>
+
+                {/* Yunnan Sunset - beneath text box, 32px gap (matches horizontal gap) */}
+                <div className="mt-8" aria-hidden="true">
+                  <img
+                    src={`${import.meta.env.BASE_URL}Yunnan%20Sunset.jpg`}
+                    alt="Yunnan sunset"
+                    className="w-full h-[200px] object-cover rounded-lg border border-[#27272A]"
+                  />
+                </div>
+              </div>
+            </div>
+          </motion.figure>
+
         </div>
       </div>
 
