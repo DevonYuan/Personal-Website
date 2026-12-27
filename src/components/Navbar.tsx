@@ -46,14 +46,9 @@ export default function Navbar({ isAboutOpen, onToggleAbout }: NavbarProps) {
         <button
           data-testid="nav-brand"
           onClick={() => handleScroll('#hero')}
-          aria-label="Devon Yuan — home"
-          className="flex items-center rounded-full transition-opacity hover:opacity-80"
+          className="font-mono text-xs tracking-[0.3em] text-neutral-300 transition-colors hover:text-white"
         >
-          <img
-            src={`${import.meta.env.BASE_URL}favicon-192.png`}
-            alt=""
-            className="h-8 w-8 rounded-full object-cover ring-1 ring-white/15"
-          />
+          DY — DEVON7021
         </button>
         <div className="hidden items-center gap-6 lg:flex lg:gap-10">
           {!isAboutOpen ? (
