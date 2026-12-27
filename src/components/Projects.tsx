@@ -8,6 +8,11 @@ import {
 } from 'lucide-react';
 import { getProjects, type Project } from '@/projects';
 
+function resolveAsset(path: string) {
+  if (/^https?:\/\//.test(path)) return path;
+  return `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
+}
+
 export default function Projects() {
   const [active, setActive] = useState<Project | null>(null);
   const PROJECTS = getProjects();
@@ -115,6 +120,26 @@ export default function Projects() {
                     <p key={i}>{line}</p>
                   ))}
                 </div>
+                {active.screenshots.length > 0 && (
+                  <div className="mt-6 grid gap-3">
+                    {active.screenshots.map((screenshot, i) => (
+                      <a
+                        key={screenshot}
+                        href={resolveAsset(screenshot)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="overflow-hidden border border-[#27272A] bg-white transition-opacity hover:opacity-90"
+                      >
+                        <img
+                          src={resolveAsset(screenshot)}
+                          alt={`${active.name} screenshot ${i + 1}`}
+                          className="h-auto w-full"
+                          loading="lazy"
+                        />
+                      </a>
+                    ))}
+                  </div>
+                )}
                 <div className="mt-6 flex gap-3">
                   {active.demo_url && (
                     <a

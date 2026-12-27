@@ -7,6 +7,7 @@ export interface Project {
   year: string;
   description: string;
   image: string;
+  screenshots: string[];
   demo_url?: string;
   github_url: string;
 }
@@ -52,6 +53,10 @@ export function getProjects(): Project[] {
         year: data.year,
         description: content.trim(),
         image: data.image,
+        screenshots: (data.screenshots ?? '')
+          .split(',')
+          .map((path) => path.trim())
+          .filter(Boolean),
         demo_url: data.demo_url,
         github_url: data.github_url,
       } as Project;
