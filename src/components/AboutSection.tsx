@@ -42,8 +42,22 @@ const BEYOND_CODE: BeyondCodeEntry[] = [
     title: 'Video Gaming',
     meta: 'Master ranked Ken main',
     body:
-      "I have been gaming for as long as I can remember. A couple of my favourite games and series include MarioKart Wii, Need for Speed, Assassin's Creed, Sonic the Hedgehog, Batman Arkham, and Dying Light. After finishing IB exams in high school, I also picked up fighting games. I played my father's copy of Street Fighter 4 and 5, and later began playing Street Fighter 6, where I am a master ranked Ken main (1400 to 1500 MR, top 10% of the ranked playerbase). I have mained Ken in every Street Fighter game that I play, because I like the flaming visual effects and aggressive playstyle. In Street Fighter 3: Third Strike, I also dabble with Ryu and Akuma as my off-mains.",
+      "I have been gaming for as long as I can remember. A couple of my favourite games and series include MarioKart Wii, Need for Speed, Assassin's Creed, Sonic the Hedgehog, Batman Arkham, and Dying Light. After finishing IB exams in high school, I also picked up fighting games. I played my father's copy of Street Fighter 4 and 5, and later began playing Street Fighter 6, where I am a master ranked Ken main (1500's MR, top 5% of the ranked playerbase). I have mained Ken in every Street Fighter game that I play, because I like the flaming visual effects and aggressive playstyle. In Street Fighter 3: Third Strike, I also dabble with Ryu and Akuma as my off-mains.",
     gallery: [
+      {
+        type: 'video',
+        src: 'Ken vs Arjun.mp4',
+        alt: 'Ken versus Arjun in Street Fighter 6',
+        description:
+          'A ranked match against Arjun.',
+      },
+      {
+        type: 'video',
+        src: 'Ken vs Luke Comeback.mp4',
+        alt: 'Ken versus Luke comeback in Street Fighter 6',
+        description:
+          'A comeback against a Luke player.',
+      },
       {
         type: 'video',
         src: 'Ken vs Zangief - Double Perfect KO.mp4',
@@ -56,7 +70,7 @@ const BEYOND_CODE: BeyondCodeEntry[] = [
         src: 'Ken vs Akuma Comeback.mp4',
         alt: 'Ken versus Akuma comeback in Street Fighter 6',
         description:
-          'A comeback against an Akuma player. On top of having solid fundamentals, confidence and the ability to hanlde your nerves are both incredibly important',
+          'A comeback against an Akuma player. On top of having solid fundamentals, confidence and the ability to handle your nerves are both incredibly important.',
       },
     ],
   },
